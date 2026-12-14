@@ -3,20 +3,14 @@
  * @param {number} k
  * @return {number}
  */
-var subarraySum = function (nums, k) {
-    let count = 0, ps = 0, obj = { 0: 1 };
-    for (let i = 0; i < nums.length; i++) {
-        ps += nums[i];
-
-        if (obj[ps - k]) {
-            count += obj[ps - k];
+var subarraySum = function(nums, k) {
+    let preSum = 0, count = 0, obj = {'0' : 1};
+    for(let i = 0; i < nums.length; i++) {
+        preSum += nums[i];
+        if (obj[preSum - k] > 0) {
+            count += obj[preSum - k];
         }
-
-        if (obj[ps]) {
-            obj[ps]++;
-        } else {
-            obj[ps] = 1;
-        }
+        obj[preSum] = obj[preSum] ? obj[preSum] + 1 : 1;
     }
-    return count;
+    return count; 
 };
